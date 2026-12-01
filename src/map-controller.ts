@@ -53,7 +53,8 @@ function writeStored(key: string, value: unknown): void {
  * drawn for the current page.
  */
 export class MapController implements PanelResizeTarget {
-  private map: maplibregl.Map | null = null;
+  /** Read by the screenshot specs in e2e/ to wait for the map. */
+  map: maplibregl.Map | null = null;
   private layers: MapLayers | null = null;
   private shown: MapGeometry | null = null;
   private viewSave: ReturnType<typeof setTimeout> | null = null;
