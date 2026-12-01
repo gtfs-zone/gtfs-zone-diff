@@ -23,6 +23,7 @@ import {
 } from 'gtfs-zone-web-common/ui/panel-resizer';
 import { SearchController } from 'gtfs-zone-web-common/ui/search-controller';
 import { ThemeController } from 'gtfs-zone-web-common/ui/theme-controller';
+import { initFieldTooltipPortal } from 'gtfs-zone-web-common/util/tooltip-position';
 import { t } from './i18n/messages';
 import { MapController } from './map-controller';
 import { HELP_PAGES } from './modules/help-pages';
@@ -64,6 +65,7 @@ const appContainer = document.querySelector<HTMLElement>('.app-container')!;
 restorePanelWidth(appContainer);
 notify.initialize();
 new ThemeController().initialize();
+initFieldTooltipPortal();
 
 const mapCtrl = new MapController((props) => {
   switch (props.page) {

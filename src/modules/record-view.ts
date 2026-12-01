@@ -6,6 +6,7 @@
 
 import { diffChars, diffWordsWithSpace } from 'diff';
 import { entityLink } from 'gtfs-zone-web-common/gtfs/entity-render';
+import { fieldLabel, gtfsField } from 'gtfs-zone-web-common/gtfs/field';
 import { escapeHtml } from 'gtfs-zone-web-common/util/escape-html';
 import type { EntityStatus, FieldDiff, RecordDiff } from '../engine/types';
 import { t } from '../i18n/messages';
@@ -102,22 +103,27 @@ function note(f: FieldDiff): string {
   return '';
 }
 
-function fieldName(f: FieldDiff): string {
+/** A column's plain label with its raw name, for a field cell or line. */
+function nameLabel(file: string, name: string): string {
+  return fieldLabel(gtfsField(file, name), { showName: true });
+}
+
+function fieldName(file: string, f: FieldDiff): string {
   const n = note(f);
-  return `<td class="align-top font-mono opacity-60 whitespace-nowrap">${escapeHtml(f.name)}${
+  return `<td class="align-top">${nameLabel(file, f.name)}${
     n
-      ? `<span class="block font-sans text-[10px] opacity-80">${escapeHtml(n)}</span>`
+      ? `<span class="block text-[10px] opacity-60">${escapeHtml(n)}</span>`
       : ''
   }</td>`;
 }
 
-function fieldRow(ctx: PageContext, f: FieldDiff): string {
+function fieldRow(ctx: PageContext, file: string, f: FieldDiff): string {
   if (f.cell === 'equal') {
-    return `<tr>${fieldName(f)}<td class="break-all" colspan="2">${value(ctx, f.a, f.ref)}</td></tr>`;
+    return `<tr>${fieldName(file, f)}<td class="break-all" colspan="2">${value(ctx, f.a, f.ref)}</td></tr>`;
   }
   const c = cells(ctx, f);
   const tint = f.cell === 'changed' ? ' class="bg-warning/10"' : '';
-  return `<tr${tint}>${fieldName(f)}<td class="break-all align-top">${c.a}</td><td class="break-all align-top">${c.b}</td></tr>`;
+  return `<tr${tint}>${fieldName(file, f)}<td class="break-all align-top">${c.a}</td><td class="break-all align-top">${c.b}</td></tr>`;
 }
 
 /** One side's row, for a record only in A or only in B. */
@@ -125,7 +131,7 @@ function sideTable(ctx: PageContext, rec: RecordDiff, side: 'a' | 'b'): string {
   const rows = rec.fields
     .map(
       (f) =>
-        `<tr>${fieldName(f)}<td class="break-all">${value(ctx, f[side], f.ref)}</td></tr>`
+        `<tr>${fieldName(rec.file, f)}<td class="break-all">${value(ctx, f[side], f.ref)}</td></tr>`
     )
     .join('');
   return `<table class="table table-xs ${ROW_TINT[rec.status]}"><tbody>${rows}</tbody></table>`;
@@ -148,7 +154,7 @@ export function recordTable(ctx: PageContext, rec: RecordDiff): string {
   const table =
     differ.length > 0
       ? `<table class="table table-xs">${head}<tbody>${differ
-          .map((f) => fieldRow(ctx, f))
+          .map((f) => fieldRow(ctx, rec.file, f))
           .join('')}</tbody></table>`
       : `<p class="text-xs opacity-70">${escapeHtml(t('field.allEqual'))}</p>`;
   const folded =
@@ -158,7 +164,7 @@ export function recordTable(ctx: PageContext, rec: RecordDiff): string {
             t('field.unchanged', { count: equal.length })
           )}</summary>
           <table class="table table-xs mt-1"><tbody>${equal
-            .map((f) => fieldRow(ctx, f))
+            .map((f) => fieldRow(ctx, rec.file, f))
             .join('')}</tbody></table>
         </details>`
       : '';
@@ -168,6 +174,7 @@ export function recordTable(ctx: PageContext, rec: RecordDiff): string {
 /** A pair's differing fields as a field / A / B table; equal ones left out. */
 export function changedFieldsTable(
   ctx: PageContext,
+  file: string,
   fields: FieldDiff[]
 ): string {
   const differ = fields.filter((f) => f.cell !== 'equal');
@@ -175,13 +182,14 @@ export function changedFieldsTable(
     return '';
   }
   return `<table class="table table-xs"><tbody>${differ
-    .map((f) => fieldRow(ctx, f))
+    .map((f) => fieldRow(ctx, file, f))
     .join('')}</tbody></table>`;
 }
 
 /** One side's non-empty values as a wrapped line of name and value pairs. */
 export function rowValuesLine(
   ctx: PageContext,
+  file: string,
   fields: FieldDiff[],
   side: 'a' | 'b'
 ): string {
@@ -189,9 +197,7 @@ export function rowValuesLine(
     .filter((f) => f[side])
     .map(
       (f) =>
-        `<span class="mr-2"><span class="font-mono opacity-60">${escapeHtml(
-          f.name
-        )}</span> ${value(ctx, f[side], f.ref)}</span>`
+        `<span class="mr-2">${nameLabel(file, f.name)} ${value(ctx, f[side], f.ref)}</span>`
     )
     .join('')}</p>`;
 }
@@ -234,9 +240,7 @@ function stExtra(ctx: PageContext, rec: RecordDiff): string {
     .filter((f) => !ST_MAIN.has(f.name) && f.cell !== 'equal')
     .map((f) => {
       const c = cells(ctx, f);
-      return `<span class="block opacity-70"><span class="font-mono">${escapeHtml(
-        f.name
-      )}</span>: ${c.a} -&gt; ${c.b}</span>`;
+      return `<span class="block">${nameLabel(rec.file, f.name)}: ${c.a} -&gt; ${c.b}</span>`;
     })
     .join('');
 }

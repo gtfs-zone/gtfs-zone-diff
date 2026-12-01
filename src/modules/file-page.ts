@@ -128,7 +128,7 @@ function rowsLine(rows: RowChange['rows']): string {
 }
 
 /** One differing row: its status and key, then what differs. */
-function changeRow(ctx: PageContext, c: RowChange): string {
+function changeRow(ctx: PageContext, file: string, c: RowChange): string {
   const page = c.owner ? entityPage(c.owner.kind, c.owner.id) : null;
   if (c.rows) {
     return entityRow<PageLocation>(ctx, {
@@ -144,10 +144,10 @@ function changeRow(ctx: PageContext, c: RowChange): string {
     : escapeHtml(key);
   const body =
     c.kind === 'added'
-      ? rowValuesLine(ctx, c.fields, 'b')
+      ? rowValuesLine(ctx, file, c.fields, 'b')
       : c.kind === 'removed'
-        ? rowValuesLine(ctx, c.fields, 'a')
-        : changedFieldsTable(ctx, c.fields);
+        ? rowValuesLine(ctx, file, c.fields, 'a')
+        : changedFieldsTable(ctx, file, c.fields);
   return `<li class="py-2 px-2 border-b border-base-200 space-y-1 text-xs">
     <div class="flex items-center gap-2">${entityStatusBadge(c.kind)}<span class="font-mono break-all">${label}</span></div>
     ${body}
@@ -182,7 +182,7 @@ function rowsSection(
         page: (start, end) =>
           session.call('rowChanges', f.file, start, end - start, kind),
       },
-      row: (c) => changeRow(ctx, c),
+      row: (c) => changeRow(ctx, f.file, c),
       searchText:
         count <= SEARCH_MAX
           ? (c) =>
