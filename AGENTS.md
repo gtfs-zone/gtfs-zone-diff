@@ -3,8 +3,12 @@
 Static frontend at diff.gtfs.zone that compares two GTFS feeds in the
 browser. Built on gtfs-zone-web-common, laid out like gtfs-zone-rt-viewer.
 
-- **Verification**: no Playwright or other browser automation. Stop at
-  `pnpm check` / `pnpm build` and hand off; the user checks in the browser.
+- **Verification**: stop at `pnpm check` / `pnpm build` and hand off; the
+  user checks in the browser.
+- **Screenshots**: `e2e/screenshots.spec.ts` compares web-common's MBTA demo
+  feed with an edited copy of it (`e2e/next-feed.ts`). `screenshots.yml` runs
+  it on pull requests and main (Argos) and on `v*` tags (also to
+  data.gtfs.zone/screenshots/diff/).
 - **UI**: conventions live in gtfs-zone-web-common's `AGENTS.md`.
 - **Data**: both feeds are loaded and compared client side; no backend.
 
@@ -14,6 +18,7 @@ browser. Built on gtfs-zone-web-common, laid out like gtfs-zone-rt-viewer.
 pnpm dev          # dev server on :8092
 pnpm check        # typecheck, lint, knip
 pnpm vuln         # osv-scanner vulnerability gate
+pnpm e2e          # screenshot specs (Playwright, web-common preset)
 ```
 
 Deployed to GitHub Pages from `v*` tags.
