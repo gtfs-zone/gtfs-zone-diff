@@ -21,7 +21,9 @@ pnpm vuln         # osv-scanner vulnerability gate
 pnpm e2e          # screenshot specs (Playwright, web-common preset)
 ```
 
-Deployed to GitHub Pages from `v*` tags.
+Released with the Release workflow (`gh workflow run release.yml`), which
+runs `cz bump` on main and pushes the tag; deployed to GitHub Pages from
+`v*` tags.
 
 ## Architecture
 
