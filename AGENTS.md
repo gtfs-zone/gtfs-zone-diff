@@ -16,7 +16,9 @@ pnpm check        # typecheck, lint, knip
 pnpm vuln         # osv-scanner vulnerability gate
 ```
 
-Deployed to GitHub Pages from `v*` tags.
+Released with the Release workflow (`gh workflow run release.yml`), which
+runs `cz bump` on main and pushes the tag; deployed to GitHub Pages from
+`v*` tags.
 
 ## Architecture
 
