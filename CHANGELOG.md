@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.5.0 (2026-12-02)
+
+### Feat
+
+- **record**: label fields with the spec's plain names
+
 ## v0.4.1 (2026-12-01)
 
 ### Fix

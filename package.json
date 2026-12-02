@@ -1,6 +1,6 @@
 {
   "name": "gtfs-zone-diff",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "description": "Compare two GTFS feeds in the browser",
   "main": "src/index.html",
   "type": "module",
