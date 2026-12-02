@@ -48,6 +48,7 @@ export async function openComparison(
   await loadFeedFile(page, fixturePath(FEEDS.mbtaDemo));
 
   await openPicker(page, 'b');
+  await page.locator('[data-custom-url]').click();
   await page.setInputFiles('#load-file-input', {
     name: 'mbta-demo-next.zip',
     mimeType: 'application/zip',
