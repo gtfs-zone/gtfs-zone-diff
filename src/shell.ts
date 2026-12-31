@@ -6,6 +6,7 @@
 import { mountAppShell } from 'gtfs-zone-web-common/ui/app-shell';
 import { escapeHtml } from 'gtfs-zone-web-common/util/escape-html';
 import { t } from './i18n/messages';
+import { introHtml } from './intro';
 import { helpButton } from './modules/help-pages';
 import { STATUS_COLORS, type MapSide } from './modules/map-layers';
 
@@ -47,6 +48,13 @@ mountAppShell({
     { id: 'dock-help', label: t('shell.help') },
   ],
 });
+
+const intro = document.getElementById('app-intro');
+if (intro) {
+  intro.innerHTML = introHtml();
+  intro.classList.remove('p-4');
+  document.getElementById('panel-content')?.prepend(intro);
+}
 
 // Shown once both feeds are compared.
 document.getElementById('map-search-card')?.classList.add('hidden');

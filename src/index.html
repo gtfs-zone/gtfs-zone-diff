@@ -7,10 +7,10 @@
       content="width=device-width, initial-scale=1.0, viewport-fit=cover"
     />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <title>diff.gtfs.zone - Compare two GTFS feeds</title>
+    <title>Compare two GTFS feeds, free | gtfs.zone</title>
     <meta
       name="description"
-      content="Compare two GTFS feeds in your browser: added, removed and changed stops, routes, trips, calendars and shapes, on a map and side by side."
+      content="Compare two GTFS feeds in your browser: added, removed and changed stops, routes, trips, calendars and shapes, on a map and side by side. Free."
     />
     <link rel="canonical" href="https://diff.gtfs.zone/" />
     <meta property="og:type" content="website" />
@@ -18,23 +18,59 @@
     <meta property="og:url" content="https://diff.gtfs.zone/" />
     <meta
       property="og:title"
-      content="diff.gtfs.zone - Compare two GTFS feeds"
+      content="Compare two GTFS feeds, free | gtfs.zone"
     />
     <meta
       property="og:description"
-      content="Compare two GTFS feeds in your browser, on a map and side by side."
+      content="Compare two GTFS feeds in your browser: added, removed and changed stops, routes, trips, calendars and shapes, on a map and side by side. Free."
     />
+    <meta
+      property="og:image"
+      content="https://data.gtfs.zone/screenshots/diff/latest/light/01-comparison.webp"
+    />
+    <meta
+      property="og:image:alt"
+      content="Two GTFS feeds compared: a removed route and moved stops on a map, beside the list of changed files"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "GTFS feed comparison",
+        "alternateName": "diff.gtfs.zone",
+        "url": "https://diff.gtfs.zone/",
+        "description": "Compare two GTFS feeds in your browser: added, removed and changed stops, routes, trips, calendars and shapes, on a map and side by side. Free.",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript and WebGL",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "publisher": {
+          "@type": "Organization",
+          "name": "gtfs.zone",
+          "url": "https://gtfs.zone/"
+        }
+      }
+    </script>
     <link rel="icon" type="image/svg+xml" href="logo.svg" />
     <link rel="stylesheet" href="./styles/main.css" />
   </head>
 
   <body class="font-sans h-screen overflow-hidden">
-    <noscript>
-      <main class="p-4">
-        diff.gtfs.zone compares two GTFS feeds in your browser and needs
-        JavaScript.
-      </main>
-    </noscript>
+    <!-- The page's copy without JS; src/shell.ts moves it into the panel. -->
+    <main id="app-intro" class="p-4">
+      <section class="space-y-3 text-sm">
+        <h1 class="text-lg font-semibold">Compare two GTFS feeds</h1>
+        <p>
+          Pick two GTFS feeds, A and B, to see what changed from one to the
+          other.
+        </p>
+      </section>
+      <noscript
+        ><p class="pt-3 text-sm">diff.gtfs.zone needs JavaScript.</p></noscript
+      >
+    </main>
     <!-- The shell markup is mounted by src/shell.ts -->
     <script type="module" src="./index.ts"></script>
   </body>

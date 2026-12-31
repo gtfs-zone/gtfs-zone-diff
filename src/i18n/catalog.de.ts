@@ -3,7 +3,7 @@ import type { en } from './catalog.en';
 
 /** diff.gtfs.zone's UI strings, in German. */
 export const de: Translation<typeof en> = {
-  'app.title': 'diff.gtfs.zone - Zwei GTFS-Feeds vergleichen',
+  'app.title': 'Zwei GTFS-Feeds kostenlos vergleichen | gtfs.zone',
   'app.noWebgl':
     'Die Karte braucht WebGL, das in diesem Browser ausgeschaltet ist oder nicht unterstützt wird.',
 
@@ -14,6 +14,7 @@ export const de: Translation<typeof en> = {
   'nav.theme': 'Design wechseln',
   'nav.guide': 'Anleitung',
 
+  'home.title': 'Zwei GTFS-Feeds vergleichen',
   'home.lede':
     'Wählen Sie zwei GTFS-Feeds, A und B, um zu sehen, was sich vom einen zum anderen geändert hat.',
   'home.sideA': 'Feed A',

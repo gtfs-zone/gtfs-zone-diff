@@ -80,7 +80,6 @@ function sourcesBody(sources: Sources): string {
   notes.push(t('home.yourFeedsNote'));
   return `
     <div class="flex flex-col gap-3">
-      <p class="text-sm">${t('home.lede')}</p>
       ${cards}
       <div class="flex justify-end">${swap}</div>
       ${notes.map((n) => `<p class="text-xs opacity-70">${n}</p>`).join('')}

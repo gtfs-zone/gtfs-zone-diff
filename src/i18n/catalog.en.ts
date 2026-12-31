@@ -1,6 +1,6 @@
 /** diff.gtfs.zone's UI strings, in English: the source of the keys. */
 export const en = {
-  'app.title': 'diff.gtfs.zone - Compare two GTFS feeds',
+  'app.title': 'Compare two GTFS feeds, free | gtfs.zone',
   'app.noWebgl':
     'The map needs WebGL, which this browser has turned off or does not support.',
 
@@ -11,6 +11,7 @@ export const en = {
   'nav.theme': 'Toggle theme',
   'nav.guide': 'Guide',
 
+  'home.title': 'Compare two GTFS feeds',
   'home.lede':
     'Pick two GTFS feeds, A and B, to see what changed from one to the other.',
   'home.sideA': 'Feed A',

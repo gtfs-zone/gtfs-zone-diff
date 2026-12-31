@@ -3,7 +3,7 @@ import type { en } from './catalog.en';
 
 /** diff.gtfs.zone's UI strings, in French. */
 export const fr: Translation<typeof en> = {
-  'app.title': 'diff.gtfs.zone - Comparer deux flux GTFS',
+  'app.title': 'Comparer deux flux GTFS gratuitement | gtfs.zone',
   'app.noWebgl':
     'La carte nécessite WebGL, que ce navigateur a désactivé ou ne prend pas en charge.',
 
@@ -14,6 +14,7 @@ export const fr: Translation<typeof en> = {
   'nav.theme': 'Changer de thème',
   'nav.guide': 'Guide',
 
+  'home.title': 'Comparer deux flux GTFS',
   'home.lede':
     "Choisissez deux flux GTFS, A et B, pour voir ce qui a changé de l'un à l'autre.",
   'home.sideA': 'Flux A',

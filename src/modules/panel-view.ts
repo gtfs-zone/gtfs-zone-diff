@@ -5,11 +5,13 @@ import {
   type TreeCrumbSource,
 } from 'gtfs-zone-web-common/gtfs/breadcrumbs';
 import {
-  TreePageHost,
+  TreePageMounter,
   type TreePage,
 } from 'gtfs-zone-web-common/gtfs/tree-page';
 import type { BreadcrumbItem } from 'gtfs-zone-web-common/ui/breadcrumb-trail';
+import { PanelHost } from 'gtfs-zone-web-common/ui/panel-host';
 import { t } from '../i18n/messages';
+import { introHtml } from '../intro';
 import type { PageLocation, PageState } from '../types/page-state';
 import { entityPageFor, locationId } from './entity-page';
 import { filePage } from './file-page';
@@ -90,11 +92,21 @@ export interface PanelHooks {
 export function createPanel(
   host: HTMLElement,
   hooks: PanelHooks
-): TreePageHost<PageState> {
-  const panel = new TreePageHost<PageState>(host, {
+): PanelHost<PageState> {
+  const mounter = new TreePageMounter();
+  const panel = new PanelHost<PageState>(host, {
     navigate: hooks.navigate,
     href: (state) => hooks.context().href(state),
-    page: (state) => page(hooks.context(), state),
+    beforeRender: (_host, reset) => mounter.capture(reset),
+    renderPage: (state) => {
+      const ctx = hooks.context();
+      const html = mounter.render(page(ctx, state));
+      const { a, b } = ctx.sources;
+      return state.type === 'home' && !(a && b)
+        ? `<div class="space-y-6">${introHtml()}${html}</div>`
+        : html;
+    },
+    afterRender: (el) => mounter.mount(el),
     action: hooks.action,
   });
   panel.initialize();
